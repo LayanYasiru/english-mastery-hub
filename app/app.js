@@ -139,6 +139,10 @@
   function renderStats() {
     document.getElementById("streakCount").textContent = `${state.streak} 🔥`;
     document.getElementById("xpCount").textContent = `${state.xp} ⭐`;
+    const sm = document.getElementById("streakCountMobile");
+    const xm = document.getElementById("xpCountMobile");
+    if (sm) sm.textContent = `${state.streak} 🔥`;
+    if (xm) xm.textContent = `${state.xp} ⭐`;
     const pct = Math.round((state.completedDays.length / window.WEEK1_DATA.length) * 100);
     document.getElementById("weekProgressPct").textContent = `${pct}%`;
 
@@ -864,7 +868,7 @@
     // Coach Dock Controls (auto-minimize on mobile screens so it doesn't cover content)
     const dockEl = document.getElementById("liveCoachDock");
     const toggleDockBtn = document.getElementById("toggleCoachDockBtn");
-    if (window.innerWidth <= 900 && dockEl && toggleDockBtn) {
+    if (window.innerWidth <= 1023 && dockEl && toggleDockBtn) {
       dockEl.classList.add("minimized");
       toggleDockBtn.textContent = "+";
     }

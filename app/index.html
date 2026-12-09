@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -10,96 +10,122 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0b1020',
+            panel: '#121931',
+            panel2: '#192241',
+            line: '#27335e',
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div class="app-shell">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-logo">🚀</div>
-        <div>
-          <h1>English Mastery</h1>
-          <p class="sinhala-sub">Interactive Studio</p>
+<body class="bg-bg text-indigo-50 antialiased overflow-x-hidden w-full max-w-[100vw]">
+  <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_310px] min-h-screen w-full max-w-[100vw] overflow-x-hidden pb-20 lg:pb-0">
+
+    <!-- Sidebar / Mobile Compact Header -->
+    <aside class="bg-panel border-b lg:border-b-0 lg:border-r border-line p-3.5 lg:p-5 flex flex-col gap-3 lg:gap-4 lg:sticky lg:top-0 lg:h-screen min-w-0">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 lg:w-11 lg:h-11 shrink-0 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 grid place-items-center text-lg lg:text-xl">🚀</div>
+          <div class="min-w-0">
+            <h1 class="text-base lg:text-lg font-extrabold truncate">English Mastery</h1>
+            <p class="sinhala-sub text-[11px] text-slate-400 truncate">Interactive Studio</p>
+          </div>
+        </div>
+        <!-- Compact stats on mobile header -->
+        <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+          <span class="bg-panel2 border border-line rounded-lg px-2 py-1 text-xs font-bold" id="streakCountMobile">1 🔥</span>
+          <span class="bg-panel2 border border-line rounded-lg px-2 py-1 text-xs font-bold" id="xpCountMobile">0 ⭐</span>
         </div>
       </div>
 
-      <div class="stats-mini">
-        <div class="stat-pill">
-          <span class="stat-label">Streak</span>
-          <strong id="streakCount">1 🔥</strong>
+      <!-- Desktop Stats -->
+      <div class="hidden lg:grid grid-cols-2 gap-2">
+        <div class="bg-panel2 border border-line rounded-xl px-3 py-2 flex flex-col">
+          <span class="text-[11px] text-slate-400">Streak</span>
+          <strong id="streakCount" class="text-sm">1 🔥</strong>
         </div>
-        <div class="stat-pill">
-          <span class="stat-label">XP</span>
-          <strong id="xpCount">0 ⭐</strong>
+        <div class="bg-panel2 border border-line rounded-xl px-3 py-2 flex flex-col">
+          <span class="text-[11px] text-slate-400">XP</span>
+          <strong id="xpCount" class="text-sm">0 ⭐</strong>
         </div>
       </div>
 
-      <nav class="nav-menu">
-        <button class="nav-btn active" data-tab="dashboard">📊 Dashboard & Week 1</button>
-        <button class="nav-btn" data-tab="lesson">📘 Daily Lesson</button>
-        <button class="nav-btn" data-tab="listening">🎧 Listening Studio</button>
-        <button class="nav-btn" data-tab="speaking">🎙️ Speaking & Mic Lab</button>
-        <button class="nav-btn" data-tab="writing">✍️ Writing Coach</button>
-        <button class="nav-btn" data-tab="flashcards">🃏 Flashcards & Mistakes</button>
-        <button class="nav-btn" data-tab="ai-tutor">🤖 Live AI Tutor</button>
+      <!-- Navigation: Fixed Bottom Bar on Mobile, Vertical Menu on Desktop -->
+      <nav class="nav-menu fixed bottom-0 left-0 right-0 z-50 lg:static lg:z-auto flex flex-row lg:flex-col gap-1 lg:gap-1.5 bg-panel/95 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border-t lg:border-t-0 border-line px-2 py-1.5 lg:p-0 overflow-x-auto no-scrollbar lg:flex-1">
+        <button class="nav-btn active shrink-0 lg:shrink text-xs lg:text-sm px-2.5 py-2 lg:px-3 lg:py-2.5 rounded-xl font-semibold whitespace-nowrap lg:text-left" data-tab="dashboard">📊 Week 1</button>
+        <button class="nav-btn shrink-0 lg:shrink text-xs lg:text-sm px-2.5 py-2 lg:px-3 lg:py-2.5 rounded-xl font-semibold whitespace-nowrap lg:text-left" data-tab="lesson">📘 Lesson</button>
+        <button class="nav-btn shrink-0 lg:shrink text-xs lg:text-sm px-2.5 py-2 lg:px-3 lg:py-2.5 rounded-xl font-semibold whitespace-nowrap lg:text-left" data-tab="listening">🎧 Listening</button>
+        <button class="nav-btn shrink-0 lg:shrink text-xs lg:text-sm px-2.5 py-2 lg:px-3 lg:py-2.5 rounded-xl font-semibold whitespace-nowrap lg:text-left" data-tab="speaking">🎙️ Speaking</button>
+        <button class="nav-btn shrink-0 lg:shrink text-xs lg:text-sm px-2.5 py-2 lg:px-3 lg:py-2.5 rounded-xl font-semibold whitespace-nowrap lg:text-left" data-tab="writing">✍️ Writing</button>
+        <button class="nav-btn shrink-0 lg:shrink text-xs lg:text-sm px-2.5 py-2 lg:px-3 lg:py-2.5 rounded-xl font-semibold whitespace-nowrap lg:text-left" data-tab="flashcards">🃏 Cards</button>
+        <button class="nav-btn shrink-0 lg:shrink text-xs lg:text-sm px-2.5 py-2 lg:px-3 lg:py-2.5 rounded-xl font-semibold whitespace-nowrap lg:text-left" data-tab="ai-tutor">🤖 AI Tutor</button>
       </nav>
 
-      <div class="sidebar-footer">
-        <label class="voice-label">🔊 English Voice</label>
-        <select id="voiceSelect" class="select-input"></select>
-        <div class="ai-status-badge" id="aiStatusBadge">AI Key: Not Connected</div>
+      <!-- Voice & AI Status -->
+      <div class="grid grid-cols-[minmax(0,1fr)_auto] lg:flex lg:flex-col gap-2 pt-2 border-t border-line items-center lg:items-stretch min-w-0">
+        <label class="hidden lg:block text-xs text-slate-400">🔊 English Voice</label>
+        <select id="voiceSelect" class="select-input w-full min-w-0 max-w-full truncate text-xs lg:text-sm"></select>
+        <div class="ai-status-badge text-[11px] lg:text-xs whitespace-nowrap" id="aiStatusBadge">AI: Offline</div>
       </div>
     </aside>
 
-    <!-- Main Area -->
-    <main class="main-content">
-      <header class="topbar">
-        <div>
-          <h2 id="pageTitle">Week 1: Break the Freeze 🔥</h2>
-          <p id="pageSubtitle" class="sinhala-text">පළවෙනි සතියෙම කතා කරන්න, අහලා තේරුම් ගන්න සහ ලියන්න වෙනස දැනෙන්න පටන් ගමු!</p>
+    <!-- Main Workspace -->
+    <main class="min-w-0 w-full max-w-full px-3.5 py-4 lg:px-7 lg:py-6 overflow-x-hidden">
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 min-w-0">
+        <div class="min-w-0">
+          <h2 id="pageTitle" class="text-xl lg:text-2xl font-extrabold break-words">Week 1: Break the Freeze 🔥</h2>
+          <p id="pageSubtitle" class="sinhala-text text-xs lg:text-sm text-slate-400 break-words">පළවෙනි සතියෙම කතා කරන්න, අහලා තේරුම් ගන්න සහ ලියන්න වෙනස දැනෙන්න පටන් ගමු!</p>
         </div>
-        <div class="day-selector-wrap">
-          <label for="daySelect">Active Day:</label>
-          <select id="daySelect" class="select-input"></select>
+        <div class="flex items-center gap-2 w-full sm:w-auto min-w-0">
+          <label for="daySelect" class="text-xs text-slate-400 shrink-0">Day:</label>
+          <select id="daySelect" class="select-input flex-1 sm:w-56 min-w-0 max-w-full truncate text-xs lg:text-sm"></select>
         </div>
       </header>
 
       <!-- TAB 1: DASHBOARD -->
       <section id="tab-dashboard" class="tab-panel active">
-        <div class="hero-card">
-          <div>
+        <div class="hero-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="min-w-0 space-y-1.5">
             <span class="badge">Week 1 Goal</span>
-            <h3>දවසට විනාඩි 30–45 කින් Confidence හදාගමු!</h3>
-            <p class="sinhala-text">හැම දවසකම: <strong>1) Listening & Shadowing (10m)</strong> → <strong>2) Grammar & Vocab (10m)</strong> → <strong>3) Speaking / Writing (15m)</strong> → <strong>4) Mini Quiz (5m)</strong></p>
+            <h3 class="text-lg font-bold break-words">දවසට විනාඩි 30–45 කින් Confidence හදාගමු!</h3>
+            <p class="sinhala-text text-xs lg:text-sm text-slate-300 break-words">හැම දවසකම: <strong>1) Listening & Shadowing (10m)</strong> → <strong>2) 5 Patterns & High-Vocab (10m)</strong> → <strong>3) Speaking / Writing (15m)</strong> → <strong>4) Quiz (5m)</strong></p>
           </div>
-          <div class="progress-ring-box">
+          <div class="progress-ring-box shrink-0">
             <div class="progress-number" id="weekProgressPct">0%</div>
             <div class="progress-caption">Week 1 Complete</div>
           </div>
         </div>
 
-        <div class="section-header">
-          <h3>📅 Week 1 Interactive Roadmap (Click any day to start)</h3>
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">📅 Week 1 Interactive Roadmap</h3>
         </div>
-        <div id="weekGrid" class="week-grid"></div>
+        <div id="weekGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 min-w-0"></div>
       </section>
 
       <!-- TAB 2: DAILY LESSON -->
       <section id="tab-lesson" class="tab-panel">
-        <div id="lessonContainer" class="stack"></div>
+        <div id="lessonContainer" class="flex flex-col gap-4 min-w-0"></div>
       </section>
 
       <!-- TAB 3: LISTENING STUDIO -->
       <section id="tab-listening" class="tab-panel">
         <div class="card">
-          <div class="card-header-row">
-            <div>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 min-w-0">
+            <div class="min-w-0">
               <span class="badge badge-blue">🎧 Listening Studio</span>
-              <h3 id="listeningTitle">Dialogue Title</h3>
-              <p id="listeningContext" class="sinhala-text muted"></p>
+              <h3 id="listeningTitle" class="text-lg font-bold mt-1 break-words">Dialogue Title</h3>
+              <p id="listeningContext" class="sinhala-text text-xs lg:text-sm text-slate-400 break-words"></p>
             </div>
-            <div class="speed-controls">
+            <div class="flex flex-wrap gap-1.5 shrink-0">
               <button class="btn btn-sm speed-btn" data-speed="0.75">0.75x Slow</button>
               <button class="btn btn-sm speed-btn active" data-speed="0.95">0.95x Clear</button>
               <button class="btn btn-sm speed-btn" data-speed="1.12">1.1x Natural</button>
@@ -107,30 +133,30 @@
           </div>
 
           <div class="action-row">
-            <button id="playFullDialogueBtn" class="btn btn-primary">▶ Play Full Dialogue</button>
+            <button id="playFullDialogueBtn" class="btn btn-primary">▶ Play Dialogue</button>
             <button id="stopAudioBtn" class="btn btn-secondary">⏹ Stop</button>
-            <button id="toggleTranscriptBtn" class="btn btn-outline">👁️ Hide Transcript (Test Your Ears)</button>
+            <button id="toggleTranscriptBtn" class="btn btn-outline">👁️ Hide Transcript</button>
           </div>
 
-          <div id="dialogueLines" class="dialogue-list"></div>
+          <div id="dialogueLines" class="flex flex-col gap-2.5 min-w-0"></div>
         </div>
 
         <div class="card">
-          <span class="badge badge-amber">🗣️ Connected Speech Tip (වේගෙන් කතා කරද්දී ඇහෙන හැටි)</span>
-          <div id="connectedSpeechTips" class="tip-list"></div>
+          <span class="badge badge-amber">🗣️ Connected Speech Tip (වේගෙන් ඇහෙන හැටි)</span>
+          <div id="connectedSpeechTips" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0"></div>
         </div>
 
         <div class="card">
           <span class="badge badge-green">✍️ Listening Dictation Challenge</span>
-          <p class="sinhala-text">පහළ Audio එක අහලා, ඔයාට ඇහෙන English වාක්‍යය ඒ විදිහටම type කරලා Check කරන්න!</p>
+          <p class="sinhala-text text-xs lg:text-sm text-slate-300">පහළ Audio එක අහලා, ඔයාට ඇහෙන English වාක්‍යය ඒ විදිහටම type කරලා Check කරන්න!</p>
           <div class="action-row">
-            <button id="playDictationBtn" class="btn btn-primary">🔊 Play Dictation Sentence</button>
-            <button id="playDictationSlowBtn" class="btn btn-secondary">🐢 Play Slow</button>
-            <button id="nextDictationBtn" class="btn btn-outline">Next Sentence →</button>
+            <button id="playDictationBtn" class="btn btn-primary">🔊 Play Sentence</button>
+            <button id="playDictationSlowBtn" class="btn btn-secondary">🐢 Slow</button>
+            <button id="nextDictationBtn" class="btn btn-outline">Next →</button>
           </div>
           <textarea id="dictationInput" class="text-input" rows="2" placeholder="Type exactly what you hear..."></textarea>
           <div class="action-row">
-            <button id="checkDictationBtn" class="btn btn-success">✔ Check Answer</button>
+            <button id="checkDictationBtn" class="btn btn-success">✔ Check</button>
             <button id="revealDictationBtn" class="btn btn-outline">Show Answer</button>
           </div>
           <div id="dictationResult" class="result-box hidden"></div>
@@ -140,67 +166,67 @@
       <!-- TAB 4: SPEAKING & MIC LAB -->
       <section id="tab-speaking" class="tab-panel">
         <div class="card">
-          <span class="badge badge-amber">👅 Tongue Twister Speed Trainer (දිව හුරු කරන Pronunciation Lab)</span>
-          <p class="sinhala-text">මුලින් <strong>🐢 Slow</strong> එකෙන් අහලා කියන්න, ඊට පස්සේ <strong>🔊 Normal</strong>, අන්තිමට <strong>⚡ Fast</strong> speed එකෙන් නොපැටලී කියලා <strong>🎙️ Test Speed & Clarity</strong> කරන්න!</p>
+          <span class="badge badge-amber">👅 Tongue Twister Speed Trainer</span>
+          <p class="sinhala-text text-xs lg:text-sm text-slate-300">මුලින් <strong>🐢 Slow</strong> අහලා කියන්න, පස්සේ <strong>🔊 Normal</strong>, අන්තිමට <strong>⚡ Fast</strong> speed එකෙන් කියලා <strong>🎙️ Test Speed & Clarity</strong> කරන්න!</p>
 
           <div class="shadow-box">
             <div class="shadow-counter" id="twisterCounter">Tongue Twister 1 of 3</div>
-            <div class="shadow-sentence" id="twisterSentence">Loading...</div>
-            <div class="shadow-sinhala sinhala-text" id="twisterFocus"></div>
+            <div class="shadow-sentence text-lg lg:text-2xl font-bold break-words" id="twisterSentence">Loading...</div>
+            <div class="shadow-sinhala sinhala-text text-xs lg:text-sm" id="twisterFocus"></div>
           </div>
 
           <div class="action-row">
-            <button id="twisterSlowBtn" class="btn btn-outline">🐢 0.7x Slow</button>
-            <button id="twisterNormalBtn" class="btn btn-secondary">🔊 1.0x Normal</button>
-            <button id="twisterFastBtn" class="btn btn-secondary">⚡ 1.25x Fast</button>
+            <button id="twisterSlowBtn" class="btn btn-outline btn-sm">🐢 0.7x</button>
+            <button id="twisterNormalBtn" class="btn btn-secondary btn-sm">🔊 1.0x</button>
+            <button id="twisterFastBtn" class="btn btn-secondary btn-sm">⚡ 1.25x</button>
             <button id="twisterMicBtn" class="btn btn-primary">🎙️ Test Speed & Clarity</button>
-            <button id="nextTwisterBtn" class="btn btn-outline">Next Twister →</button>
+            <button id="nextTwisterBtn" class="btn btn-outline btn-sm">Next →</button>
           </div>
           <div id="twisterResultBox" class="result-box hidden"></div>
         </div>
 
         <div class="card">
           <span class="badge badge-green">🎙️ Shadowing & Pronunciation Lab</span>
-          <p class="sinhala-text">මුලින් <strong>Listen</strong> ඔබලා අහන්න. ඊට පස්සේ <strong>Start Speaking</strong> ඔබලා ඔයාගේ Mic එකෙන් ඒ වාක්‍යය හයියෙන් කියන්න. ඔයා කියන වචන හරියටම catch වුණාද කියලා live බලන්න පුළුවන්!</p>
+          <p class="sinhala-text text-xs lg:text-sm text-slate-300"><strong>Listen</strong> ඔබලා අහලා, <strong>Start Speaking</strong> ඔබලා Mic එකෙන් ඒ වාක්‍යය හයියෙන් කියන්න!</p>
 
           <div class="shadow-box">
             <div class="shadow-counter" id="shadowCounter">Phrase 1 of 4</div>
-            <div class="shadow-sentence" id="shadowSentence">Loading...</div>
-            <div class="shadow-sinhala sinhala-text" id="shadowSinhala"></div>
+            <div class="shadow-sentence text-lg lg:text-2xl font-bold break-words" id="shadowSentence">Loading...</div>
+            <div class="shadow-sinhala sinhala-text text-xs lg:text-sm" id="shadowSinhala"></div>
           </div>
 
           <div class="action-row">
-            <button id="listenShadowBtn" class="btn btn-secondary">🔊 Listen</button>
-            <button id="listenShadowSlowBtn" class="btn btn-outline">🐢 Slow</button>
+            <button id="listenShadowBtn" class="btn btn-secondary btn-sm">🔊 Listen</button>
+            <button id="listenShadowSlowBtn" class="btn btn-outline btn-sm">🐢 Slow</button>
             <button id="startShadowMicBtn" class="btn btn-primary">🎙️ Start Speaking</button>
-            <button id="nextShadowBtn" class="btn btn-outline">Next Phrase →</button>
+            <button id="nextShadowBtn" class="btn btn-outline btn-sm">Next →</button>
           </div>
 
           <div id="shadowTranscriptBox" class="result-box hidden"></div>
         </div>
 
         <div class="card">
-          <span class="badge badge-purple">🗣️ Free Speaking Prompt (Record & Hear Yourself)</span>
-          <h3 id="freeSpeakPromptTitle">Today's Speaking Challenge</h3>
-          <p id="freeSpeakPromptDesc" class="sinhala-text"></p>
-          <div id="freeSpeakHints" class="hint-chips"></div>
+          <span class="badge badge-purple">🗣️ Free Speaking Prompt</span>
+          <h3 id="freeSpeakPromptTitle" class="text-base lg:text-lg font-bold break-words">Today's Speaking Challenge</h3>
+          <p id="freeSpeakPromptDesc" class="sinhala-text text-xs lg:text-sm text-slate-300 break-words"></p>
+          <div id="freeSpeakHints" class="flex flex-wrap gap-1.5"></div>
 
           <div class="action-row">
             <button id="startFreeMicBtn" class="btn btn-primary">🎙️ Speak & Transcribe</button>
             <button id="stopFreeMicBtn" class="btn btn-danger hidden">⏹ Stop</button>
-            <button id="recordAudioBtn" class="btn btn-secondary">🔴 Record Voice Playback</button>
-            <button id="stopRecordBtn" class="btn btn-danger hidden">⏹ Stop Recording</button>
+            <button id="recordAudioBtn" class="btn btn-secondary">🔴 Record Voice</button>
+            <button id="stopRecordBtn" class="btn btn-danger hidden">⏹ Stop Rec</button>
           </div>
 
-          <audio id="recordedAudioPlayer" controls class="audio-player hidden"></audio>
+          <audio id="recordedAudioPlayer" controls class="w-full mt-1 hidden"></audio>
 
-          <label class="field-label">Your Spoken Transcript (Editable):</label>
-          <textarea id="freeSpeakText" class="text-input" rows="4" placeholder="Click 'Speak & Transcribe' and start talking... or type your spoken answer here."></textarea>
+          <label class="text-xs text-slate-400 font-semibold">Your Spoken Transcript:</label>
+          <textarea id="freeSpeakText" class="text-input" rows="4" placeholder="Click 'Speak & Transcribe' and start talking..."></textarea>
 
           <div class="action-row">
-            <button id="analyzeSpeakingBtn" class="btn btn-success">⚡ Instant Smart Check</button>
-            <button id="aiSpeakingFeedbackBtn" class="btn btn-primary">🤖 AI Speaking Coach</button>
-            <button id="copySpeakingBtn" class="btn btn-outline">📋 Copy for Chat Tutor</button>
+            <button id="analyzeSpeakingBtn" class="btn btn-success">⚡ Smart Check</button>
+            <button id="aiSpeakingFeedbackBtn" class="btn btn-primary">🤖 AI Coach</button>
+            <button id="copySpeakingBtn" class="btn btn-outline">📋 Copy for Chat</button>
           </div>
           <div id="speakingFeedbackBox" class="result-box hidden"></div>
         </div>
@@ -210,21 +236,21 @@
       <section id="tab-writing" class="tab-panel">
         <div class="card">
           <span class="badge badge-blue">✍️ Daily Writing Workshop</span>
-          <h3 id="writingPromptTitle">Writing Task</h3>
-          <p id="writingPromptDesc" class="sinhala-text"></p>
+          <h3 id="writingPromptTitle" class="text-base lg:text-lg font-bold break-words">Writing Task</h3>
+          <p id="writingPromptDesc" class="sinhala-text text-xs lg:text-sm text-slate-300 break-words"></p>
 
           <textarea id="writingInput" class="text-input" rows="6" placeholder="Write your English paragraph, email, or message here..."></textarea>
 
-          <div class="writing-meta">
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-400">
             <span id="wordCountLabel">Words: 0</span>
-            <span class="muted sinhala-text">වැරදුනාට කමක් නැහැ, හිතෙන විදිහට ලියන්න!</span>
+            <span class="sinhala-text">වැරදුනාට කමක් නැහැ, හිතෙන විදිහට ලියන්න!</span>
           </div>
 
           <div class="action-row">
-            <button id="checkWritingBtn" class="btn btn-success">⚡ Instant Grammar Check</button>
-            <button id="aiWritingBtn" class="btn btn-primary">🤖 Live AI Correction (Sinhala + English)</button>
-            <button id="copyWritingBtn" class="btn btn-outline">📋 Copy for Chat Tutor</button>
-            <button id="showModelWritingBtn" class="btn btn-secondary">💡 Show Model Answer</button>
+            <button id="checkWritingBtn" class="btn btn-success">⚡ Grammar Check</button>
+            <button id="aiWritingBtn" class="btn btn-primary">🤖 AI Correction</button>
+            <button id="copyWritingBtn" class="btn btn-outline">📋 Copy for Chat</button>
+            <button id="showModelWritingBtn" class="btn btn-secondary">💡 Model Answer</button>
           </div>
 
           <div id="writingFeedbackBox" class="result-box hidden"></div>
@@ -234,32 +260,32 @@
 
       <!-- TAB 6: FLASHCARDS & MISTAKES -->
       <section id="tab-flashcards" class="tab-panel">
-        <div class="two-col">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
           <div class="card">
             <span class="badge badge-amber">🃏 Interactive Vocabulary Flashcards</span>
-            <p class="sinhala-text muted">Card එක click කරලා තේරුමයි example එකයි බලන්න.</p>
+            <p class="sinhala-text text-xs text-slate-400">Card එක tap කරලා තේරුමයි example එකයි බලන්න.</p>
             <div id="flashcard" class="flashcard">
-              <div class="flashcard-front" id="flashcardFront">Click to flip</div>
-              <div class="flashcard-back hidden" id="flashcardBack"></div>
+              <div class="flashcard-front text-xl lg:text-2xl font-extrabold break-words" id="flashcardFront">Click to flip</div>
+              <div class="flashcard-back hidden break-words" id="flashcardBack"></div>
             </div>
-            <div class="action-row center-row">
-              <button id="speakCardBtn" class="btn btn-secondary">🔊 Pronounce</button>
-              <button id="prevCardBtn" class="btn btn-outline">← Prev</button>
-              <button id="nextCardBtn" class="btn btn-primary">Next →</button>
+            <div class="action-row justify-center">
+              <button id="speakCardBtn" class="btn btn-secondary btn-sm">🔊 Pronounce</button>
+              <button id="prevCardBtn" class="btn btn-outline btn-sm">← Prev</button>
+              <button id="nextCardBtn" class="btn btn-primary btn-sm">Next →</button>
             </div>
-            <div id="cardCounter" class="center-text muted"></div>
+            <div id="cardCounter" class="text-center text-xs text-slate-400"></div>
           </div>
 
           <div class="card">
             <span class="badge badge-danger">📝 Personal Mistake Bank</span>
-            <p class="sinhala-text muted">ඔයා අතින් වෙන වැරදි මෙතන save කරලා නිතරම බලන්න.</p>
-            <div class="mistake-form">
+            <p class="sinhala-text text-xs text-slate-400">ඔයා අතින් වෙන වැරදි මෙතන save කරලා නිතරම බලන්න.</p>
+            <div class="flex flex-col gap-2">
               <input id="mistakeWrong" class="text-input" placeholder="❌ Wrong: e.g. I didn't went" />
               <input id="mistakeRight" class="text-input" placeholder="✅ Right: e.g. I didn't go" />
               <input id="mistakeNote" class="text-input" placeholder="💡 Note (Sinhala): e.g. didn't එක්ක base verb" />
-              <button id="addMistakeBtn" class="btn btn-primary">+ Add to Mistake Bank</button>
+              <button id="addMistakeBtn" class="btn btn-primary">+ Add Mistake</button>
             </div>
-            <div id="mistakeList" class="mistake-list"></div>
+            <div id="mistakeList" class="flex flex-col gap-2 max-h-72 overflow-y-auto"></div>
           </div>
         </div>
       </section>
@@ -268,63 +294,63 @@
       <section id="tab-ai-tutor" class="tab-panel">
         <div class="card">
           <span class="badge badge-purple">🔑 Connect Live AI (Free Gemini API Key)</span>
-          <p class="sinhala-text">ඔයාට <strong>aistudio.google.com</strong> එකෙන් free Gemini API key එකක් අරන් මෙතන paste කළොත්, මේ app එක ඇතුළෙම Live AI Speaking Partner, Writing Coach, සහ Sinhala Explanations වැඩ කරනවා! (Key එක ඔයාගේ browser එකේ විතරයි save වෙන්නේ.)</p>
-          <div class="api-row">
+          <p class="sinhala-text text-xs lg:text-sm text-slate-300"><strong>aistudio.google.com</strong> එකෙන් free Gemini API key එකක් දුන්නොත්, මේ app එක ඇතුළෙම Live AI Roleplay & Corrections වැඩ කරනවා!</p>
+          <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_180px_auto] gap-2 min-w-0">
             <input id="geminiApiKeyInput" type="password" class="text-input" placeholder="Paste Gemini API Key (AIza...)" />
-            <select id="geminiModelSelect" class="select-input">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Fast & Smart)</option>
+            <select id="geminiModelSelect" class="select-input w-full min-w-0">
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
               <option value="gemini-2.0-flash">gemini-2.0-flash</option>
             </select>
-            <button id="saveApiKeyBtn" class="btn btn-success">💾 Save Key</button>
+            <button id="saveApiKeyBtn" class="btn btn-success">💾 Save</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-header-row">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 min-w-0">
             <div>
               <span class="badge badge-green">🤖 Interactive AI Tutor Chat</span>
-              <h3>Practice Real Conversations (with Mic + Audio Reply!)</h3>
+              <h3 class="text-base font-bold mt-1">Practice Real Conversations</h3>
             </div>
-            <select id="aiPersonaSelect" class="select-input">
-              <option value="tutor">Friendly English Tutor (Casual Sinhala + English)</option>
+            <select id="aiPersonaSelect" class="select-input w-full sm:w-56 min-w-0 text-xs">
+              <option value="tutor">Friendly English Tutor (Sinhala + English)</option>
               <option value="roleplay">Daily Life Roleplay Partner</option>
-              <option value="interviewer">Job Interviewer (Professional)</option>
+              <option value="interviewer">Job Interviewer</option>
               <option value="ielts">IELTS Speaking Examiner</option>
             </select>
           </div>
 
           <div id="aiChatWindow" class="chat-window">
             <div class="chat-msg bot">
-              <strong>AI Tutor:</strong> Hey! Ready to practice English? ඔයා English වලින් type කරන්න හෝ 🎙️ Mic එකෙන් කතා කරන්න. වැරදි තිබුණොත් මම සිංහලෙන් පැහැදිලි කරලා හදලා දෙන්නම්!
+              <strong>AI Tutor:</strong> Hey! Ready to practice English? ඔයා English වලින් type කරන්න හෝ 🎙️ Mic එකෙන් කතා කරන්න!
             </div>
           </div>
 
-          <div class="chat-input-row">
-            <button id="aiChatMicBtn" class="btn btn-secondary" title="Speak with Mic">🎙️</button>
-            <input id="aiChatInput" class="text-input" placeholder="Type in English or Sinhala, or click 🎙️ to speak..." />
-            <button id="aiChatSendBtn" class="btn btn-primary">Send ➤</button>
+          <div class="flex gap-2 min-w-0">
+            <button id="aiChatMicBtn" class="btn btn-secondary shrink-0" title="Speak with Mic">🎙️</button>
+            <input id="aiChatInput" class="text-input flex-1 min-w-0" placeholder="Type or click 🎙️..." />
+            <button id="aiChatSendBtn" class="btn btn-primary shrink-0">Send</button>
           </div>
-          <label class="checkbox-row">
+          <label class="flex items-center gap-2 text-xs text-slate-400">
             <input type="checkbox" id="autoSpeakAiReply" checked />
-            <span class="sinhala-text">AI reply එක හඬින් අහන්න (Auto-speak English parts)</span>
+            <span class="sinhala-text">AI reply එක හඬින් අහන්න</span>
           </label>
         </div>
       </section>
     </main>
 
-    <!-- ALWAYS-ON LIVE COACH VIDEO-CALL DOCK -->
-    <aside id="liveCoachDock" class="coach-dock">
-      <div class="coach-dock-header">
-        <div class="coach-live-tag">
-          <span class="live-dot"></span>
-          <strong id="coachNameLabel">Maya</strong>
-          <span class="coach-role-mini" id="coachRoleLabel">Live Coach</span>
+    <!-- ALWAYS-ON LIVE COACH DOCK (Desktop Right Panel / Mobile Floating Pill) -->
+    <aside id="liveCoachDock" class="coach-dock bg-panel border-line lg:border-l lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto p-3.5 lg:p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="live-dot shrink-0"></span>
+          <strong id="coachNameLabel" class="text-sm truncate">Maya</strong>
+          <span class="text-[11px] text-slate-400 truncate" id="coachRoleLabel">Live Coach</span>
         </div>
-        <button id="toggleCoachDockBtn" class="btn btn-sm btn-outline" title="Minimize / Expand">−</button>
+        <button id="toggleCoachDockBtn" class="btn btn-sm btn-outline shrink-0" title="Minimize / Expand">−</button>
       </div>
 
-      <div id="coachDockBody" class="coach-dock-body">
-        <div class="coach-switch-row">
+      <div id="coachDockBody" class="coach-dock-body flex flex-col gap-3">
+        <div class="grid grid-cols-2 gap-2">
           <button class="btn btn-sm coach-pick-btn active" data-coach="maya">👩 Maya</button>
           <button class="btn btn-sm coach-pick-btn" data-coach="alex">👨 Alex</button>
         </div>
@@ -334,13 +360,13 @@
           <div id="coachStatePill" class="coach-state-pill state-idle">● Ready to Help</div>
         </div>
 
-        <div id="coachBubble" class="coach-bubble sinhala-text">
-          Hi! මම Maya 👋 අද Day 1 එක බය නැතුව පටන් ගමු. ඕනම වෙලාවක <strong>🎙️ Quick Talk</strong> ඔබලා මාත් එක්ක කතා කරන්න!
+        <div id="coachBubble" class="coach-bubble sinhala-text break-words">
+          Hi! මම Maya 👋 අද Day 1 එක බය නැතුව පටන් ගමු. ඕනම වෙලාවක <strong>🎙️ Quick Talk</strong> ඔබලා කතා කරන්න!
         </div>
 
-        <div class="coach-dock-actions">
-          <button id="coachQuickTalkBtn" class="btn btn-primary btn-sm">🎙️ Quick Talk</button>
-          <button id="coachTipBtn" class="btn btn-secondary btn-sm">💡 Coach Tip</button>
+        <div class="grid grid-cols-[1fr_1fr_auto] gap-1.5">
+          <button id="coachQuickTalkBtn" class="btn btn-primary btn-sm">🎙️ Talk</button>
+          <button id="coachTipBtn" class="btn btn-secondary btn-sm">💡 Tip</button>
           <button id="coachGreetBtn" class="btn btn-outline btn-sm" title="Say Hello">👋</button>
         </div>
       </div>
