@@ -842,7 +842,7 @@ body {
     right: 16px;
     top: auto;
     height: auto;
-    max-height: 85vh;
+    max-height: 82vh;
     width: 290px;
     border: 1px solid var(--primary);
     border-radius: 16px;
@@ -852,8 +852,126 @@ body {
 }
 
 @media (max-width: 900px) {
-  .app-shell { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; }
-  .two-col, .api-row, .example-grid { grid-template-columns: 1fr; }
-  .hero-card { flex-direction: column; align-items: flex-start; }
+  .app-shell {
+    grid-template-columns: 1fr;
+    padding-bottom: 76px;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .brand-logo { width: 36px; height: 36px; font-size: 18px; }
+  .brand h1 { font-size: 16px; }
+
+  .sidebar-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-top: 8px;
+    gap: 8px;
+  }
+
+  .voice-label { display: none; }
+
+  /* Mobile App-Style Fixed Bottom Navigation Bar */
+  .nav-menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 950;
+    flex-direction: row;
+    background: rgba(18, 25, 49, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav-menu::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    flex: 0 0 auto;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: 10px;
+  }
+
+  .main-content {
+    padding: 14px 14px 90px;
+  }
+
+  .topbar {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+
+  .topbar h2 { font-size: 19px; }
+  .day-selector-wrap { width: 100%; }
+  .day-selector-wrap .select-input { flex: 1; min-width: 0; }
+
+  .card, .hero-card {
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  .hero-card { flex-direction: column; align-items: stretch; }
+  .progress-ring-box { width: 100%; }
+
+  .two-col, .api-row, .example-grid, .hv-row {
+    grid-template-columns: 1fr;
+  }
+
+  .week-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shadow-sentence { font-size: 18px; }
+
+  .btn {
+    min-height: 42px;
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* Floating Live Coach on Mobile (above bottom nav) */
+  .coach-dock {
+    bottom: 66px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: 380px;
+    margin-left: auto;
+    max-height: 72vh;
+    z-index: 940;
+  }
+
+  .coach-dock.minimized {
+    left: auto;
+    right: 12px;
+    bottom: 66px;
+    width: auto;
+    padding: 8px 12px;
+    border-radius: 999px;
+  }
+
+  .chat-window { height: 260px; }
+  .toast { bottom: 72px; right: 12px; left: 12px; text-align: center; }
 }

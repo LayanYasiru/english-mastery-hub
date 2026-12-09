@@ -861,10 +861,16 @@
       );
     }
 
-    // Coach Dock Controls
-    document.getElementById("toggleCoachDockBtn").addEventListener("click", (e) => {
-      const dock = document.getElementById("liveCoachDock");
-      const min = dock.classList.toggle("minimized");
+    // Coach Dock Controls (auto-minimize on mobile screens so it doesn't cover content)
+    const dockEl = document.getElementById("liveCoachDock");
+    const toggleDockBtn = document.getElementById("toggleCoachDockBtn");
+    if (window.innerWidth <= 900 && dockEl && toggleDockBtn) {
+      dockEl.classList.add("minimized");
+      toggleDockBtn.textContent = "+";
+    }
+
+    toggleDockBtn.addEventListener("click", (e) => {
+      const min = dockEl.classList.toggle("minimized");
       e.target.textContent = min ? "+" : "−";
     });
 
